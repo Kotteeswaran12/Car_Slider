@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body {
+  font-family: poppins;
+  background-color: black;
+  color: white;
+  font-size: 12px;
+  padding: 0%;
+  margin: 0%;
+}
+
+a {
+  text-decoration: none;
+  color: #eee;
+}
+
+.header {
+
+  width: 1140vw;
+  max-width: 80%;
+  height: 50px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+
+}
+
+.header a {
+  margin-right: 20px;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  margin-top: -50px;
+  position: relative;
+
+}
+
+.container .list .item {
+  position: absolute;
+  inset: 0 0 0 0;
+}
+
+.container .list .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
+}
+
+.container .list .item .content {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: 1140px;
+  max-width: 80%;
+  transform: translateX(-50%);
+  padding-right: 30%;
+  text-shadow: 0px 5px 10px black;
+  box-sizing: border-box;
+  color: #fff;
+  
+}
+
+.container .list .item .content .name {
+  font-weight: bold;
+  letter-spacing: 10px;
+  color: black;
+}
+
+.topic,
+.author {
+  font-size: 5rem;
+  font-weight: bold;
+  line-height: 1.3em;
+}
+
+.topic {
+  color: rgb(255, 136, 0);
+}
+
+.button {
+  display: grid;
+  grid-template-columns: repeat(2, 130px);
+  grid-template-rows: 40px;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+button {
+  border: none;
+  letter-spacing: 3px;
+  font-family: poppins;
+  font-weight: 500;
+  background-color: #eee;
+  cursor: pointer;
+
+}
+
+
+.button button:nth-child(2) {
+  background-color: transparent;
+  color: #eee;
+  border: 1px solid #eee;
+}
+
+.thumbline {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  width: max-content;
+  z-index: 100;
+  display: flex;
+  gap: 20px;
+
+}
+
+.thumbline .item {
+  position: relative;
+  width: 150px;
+  height: 220px;
+  flex-shrink: 0;
+
+}
+
+.thumbline .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.thumbline .item .content {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+}
+
+.thumbline .item .content .tittle {
+  font-weight: bold;
+}
+
+.arrow {
+  position: absolute;
+  top: 80%;
+  left: 20%;
+  width: 300px;
+  max-width: 30%;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.arrow button {
+  font-family: monospace;
+  border: none;
+  border-radius: 50%;
+  background-color: #eee4;
+  font-weight: bold;
+  font-size: large;
+  width: 40px;
+  height: 40px;
+  color: #eee;
+  transition: 0.3s;
+  z-index: 100;
+}
+
+.arrow button:hover {
+  background-color: #eee;
+  color: black;
+}
+
+.container .list .item:nth-child(1) {
+  z-index: 1;
+}
+
+
+
+.container .list .item:nth-child(n+6) {
+  opacity: 0;
+}
+
+.container .list .item:nth-child(1) .name,
+.container .list .item:nth-child(1) .author,
+.container .list .item:nth-child(1) .topic,
+.container .list .item:nth-child(1) .dec,
+.container .list .item:nth-child(1) .button {
+  transform: translate(50px);
+  filter: blur(20px);
+  opacity: 0;
+  animation: showcontent 0.5s 1s linear 1 forwards;
+}
+
+@keyframes showcontent {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(0);
+  }
+
+}
+
+.container .list .item:nth-child(1) .author {
+  animation-delay: 1.3s;
+}
+
+.container .list .item:nth-child(1) .topic {
+  animation-delay: 1.4s;
+}
+
+.container .list .item:nth-child(1) .name {
+  animation-delay: 1s;
+}
+
+.container .list .item:nth-child(1) .dec {
+  animation-delay: 1.5s;
+}
+
+.container .list .item:nth-child(1) .button {
+  animation-delay: 1.6s;
+}
+
+.container.next .list .item:nth-child(1) img {
+  width: 150px;
+  height: 220px;
+  position: absolute;
+  left: 50%;
+  bottom: 50px;
+  border-radius: 20px;
+  animation: Showimage 0.8s linear 1 forwards;
+}
+/* .container.next .list .item:nth-child(2) img {
+  width: 150px;
+  height: 220px;
+  position: absolute;
+  left: 50%;
+  bottom: 50px;
+  border-radius: 20px;
+  animation: Showimage 0.8s linear 1 forwards;
+}
+.container.next .list .item:nth-child(3) img {
+  width: 150px;
+  height: 220px;
+  position: absolute;
+  left: 50%;
+  bottom: 50px;
+  border-radius: 20px;
+  animation: Showimage 0.8s linear 1 forwards;
+
+}
+.container.next .list .item:nth-child(4) img {
+  width: 150px;
+  height: 220px;
+  position: absolute;
+  left: 50%;
+  bottom: 50px;
+  border-radius: 20px;
+  animation: Showimage 0.8s linear 1 forwards;
+} */
+
+@keyframes Showimage {
+  to {
+    width: 100%;
+    height: 100%;
+    left: 0%;
+    right: 0%;
+    bottom: 0%;
+    border-radius: 0;
+  }
+
+}
+.container.next .thumbline .item:nth-last-child(1) {
+  width: 0;
+  overflow: hidden;
+  animation: showThumbline 0.5s linear 1 forwards;
+}
+@keyframes showThumbline {
+  to {
+    width: 150px;
+  }
+}
+
+.container.next .thumbline {
+  transform: translateX(150px);
+  animation: transformThumbibe .5s linear 1 forwards;
+}
+
+@keyframes transformThumbibe {
+  to {
+    transform: translateX(0);
+  }
+
+}
+
+/* efect prev */
+.container.prev .list .item:nth-child(2) img {
+  z-index: 2;
+}
+
+.container.prev .list .item:nth-child(2) img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  animation: outimage 0.9s linear 1 forwards;
+}
+
+
+@keyframes outimage {
+  to {
+    width: 150px;
+    height: 220px;
+    left: 50%;
+    bottom: 50px;
+    border-radius: 20px;
+  }
+
+}
+
+.container.prev .thumbline .item:nth-child(1) {
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  animation: showThumbline 0.9s linear 1 forwards;
+
+}
+
+.container.prev .list .item:nth-child(2) .name,
+.container.prev .list .item:nth-child(2) .author,
+.container.prev .list .item:nth-child(2) .topic,
+.container.prev .list .item:nth-child(2) .dec,
+.container.prev .list .item:nth-child(2) .button {
+  animation: contentOut 0.5s linear 1 forwards;
+} 
+@keyframes contentOut{
+  to {
+    transform: translateY(-150px);
+    filter: blur(20px);
+    opacity: 0;
+  }
+}
+
+.container.prev .arrow button,
+.container.next .arrow button{
+  
+  cursor: pointer;
+
+}
+.time{
+  width: 100%;
+  height: 5px;
+  background-color: #f1683a;
+  position: absolute;
+  z-index: 100;
+  top: 0;
+  left: 0;
+}
+.container.next .time,
+.container.prev .time{
+  width: 100%;
+  animation: showTime 0.5s linear 1 forwards ;
+
+}
+@keyframes showTime {
+  to{
+    width: 0;
+  }
+  
+}
+@media screen  and (max-width :678px) {
+
+  .container .list .item .content{
+    padding-right: 0;
+  }
+  .container .list .item .content .tittle{
+    font-size: 30px;
+  }
+  
+}
+
